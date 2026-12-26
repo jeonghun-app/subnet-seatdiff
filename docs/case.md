@@ -11,7 +11,7 @@ If two charts use the same subnet UID, did they refer to the same registered pub
 
 A wider sample of 32 seats, between heights 9,703,265 and 9,803,265, identified four seats with different keys at the two endpoints. That figure counts differences at the sampled endpoints, not all transitions during the interval. For UID 3, the later registration height gave us a block at which to look more closely. The public archive returned two different keys at that height and its predecessor.
 
-On December 26, 2026 (KST), both the standard Finney endpoint and the archive returned the same hashes and the same parent link for the pair. Only the archive still served the historical storage value; the standard endpoint said this state had been discarded. This is a reproducible observation from RPC services, not an independently validated state proof. A changed key does not imply anything about the owner's identity or whether they left the network.
+On December 26, 2026 (KST), both the standard Finney endpoint and the archive returned the same hashes and the same parent link for the pair. The [standard endpoint transcript](../fixtures/finney-header-check.json) records its two canonical hash lookups, header and storage error. Compare it with the [archive transcript](../fixtures/uid3-boundary.json). Only the archive still served the historical storage value; the standard endpoint said this state had been discarded. This is a reproducible observation from RPC services, not an independently validated state proof. A changed key does not imply anything about the owner's identity or whether they left the network.
 
 [Watch the English-captioned walkthrough](walkthrough.mp4) or use the commands in the [README](../README.md).
 

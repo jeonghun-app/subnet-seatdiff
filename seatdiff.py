@@ -200,7 +200,7 @@ def main():
         if args.command == "capture":
             uids = parse_uids(args.uids)
             evidence = capture(args.netuid, uids, args.gap, args.with_registration)
-            with open(args.out, "w", encoding="utf-8") as f:
+            with open(args.out, "x", encoding="utf-8") as f:
                 json.dump(evidence, f, indent=2)
                 f.write("\n")
             print("Captured", args.out)

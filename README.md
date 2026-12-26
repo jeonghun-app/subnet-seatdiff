@@ -12,7 +12,7 @@ Subnet 1, UID 3 changed registered keys from block 9,791,090 to 9,791,091. The r
 
 Compare a selected subnet's numeric UID slots at two finalized Bittensor blocks. The tool reads raw `Keys` storage, reports the public AccountId32 bytes, and optionally shows `BlockAtRegistration`. A changed slot key means only that the value at that UID differs between snapshots. It does **not** prove that the previous hotkey exited the subnet or explain the transition.
 
-## Quick replay (offline)
+## Optional: find candidate seats offline
 
 ```sh
 python3 seatdiff.py replay fixtures/live.json
@@ -20,7 +20,7 @@ python3 seatdiff.py replay fixtures/live.json --json > result.json
 python3 -m unittest discover -s tests -v
 ```
 
-The included live receipt capture covers subnet 1, UIDs 0–31, at two finalized blocks 100,000 heights apart. It was recorded from `https://archive.chain.opentensor.ai` on 2026-12-26. The replay checks the exact RPC requests and responses without network access. Run it yourself to see the exact heights, hashes, keys, and counts. Tests synthesize mutations of the live receipt in memory; those mutations are not presented as live captures.
+This wider comparison helps find candidates for the consecutive-block tool above; it does not localize a change on its own. The included live receipt capture covers subnet 1, UIDs 0–31, at two finalized blocks 100,000 heights apart. It was recorded from `https://archive.chain.opentensor.ai` on 2026-12-26. The replay checks the exact RPC requests and responses without network access. Run it yourself to see the exact heights, hashes, keys, and counts. Tests synthesize mutations of the live receipt in memory; those mutations are not presented as live captures.
 
 ## New read-only capture
 
